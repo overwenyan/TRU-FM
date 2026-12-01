@@ -8,3 +8,7 @@ logs/*.log
 data/processed/*/parquet/
 data/processed/*/*.csv
 data/processed/*/*.json
+data/
+experiments/
+logs/
+slurm/*.log
