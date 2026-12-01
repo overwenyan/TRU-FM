@@ -13,7 +13,7 @@ from torch import nn
 from torch.utils.checkpoint import checkpoint
 from torch.utils.data import DataLoader, Dataset
 
-from compare_stage1_patient_oof import score as occurrence_metrics
+from scripts.compare_stage1_patient_oof import score as occurrence_metrics
 
 from scripts.finetune.finetune_ritmo_lsi_group_timing import load_encoder
 from src.models.mamba1_multichannel import PatchMamba1MultiChannelEncoder
