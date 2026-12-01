@@ -1,0 +1,44 @@
+task: life_saving_intervention_prediction
+time_origin: hospital_admission
+
+labels:
+  - invasive_airway
+  - blood_products
+  - chest_decompression
+  - surgery
+  - vaso_cardioactive_medication
+
+encoder:
+  channels: [ECG2w, PPGw]
+  sample_rate_hz: 240
+  segment_samples: 1024
+  segment_seconds: 4.2666666667
+
+stage1:
+  name: first_look
+  input_seconds: 300
+  non_overlapping_encoder_segments: 70
+  prediction_interval: "(300s, 14400s]"
+  temporal_bin_seconds: 900
+  temporal_bins: 16
+  occurrence_metric: normalized_average_precision
+  localization_metric: normalized_mean_reciprocal_rank
+  combined_score_weights:
+    occurrence: 0.5
+    temporal_localization: 0.5
+
+stage2:
+  name: continuous_alert
+  input_window: "[t-30s, t]"
+  non_overlapping_encoder_segments: 7
+  target_interval: "(t, t+900s]"
+  prediction_step_seconds: 30
+  evaluation_times: first_two_then_every_300_seconds
+  stop_at_seconds_after_admission: 14400
+  same_lsi_exclusion_interval: "(t-900s, t]"
+  metric: normalized_average_precision
+  time_strata: [0-30m, 30-60m, 1-2h, 2-4h]
+
+# A 15-minute warning gap followed by a 30-minute target window is not part of
+# the primary RITMO task. Any such K=15 min, H=30 min experiment must live in a
+# separate extension config.

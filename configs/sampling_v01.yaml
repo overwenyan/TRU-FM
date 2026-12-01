@@ -1,0 +1,17 @@
+dataset_name: tru_s1024_k120_fh60_m20_v01
+metadata_csv: data/metadata/trufilelist_exclude_ritmo_pretraining.csv
+waveform_root: /home/gpu_worker7/VScutTRU
+output_dir: data/processed/tru_s1024_k120_fh60_m20_v01
+sample_rate_hz: 240
+window_samples: 1024
+minimum_spacing_sec: 120
+first_hour_sec: 3600
+first_hour_fraction: 0.60
+max_segments_per_file: 20
+required_channel: ECG2w
+channels: [ECG1w, ECG2w, ECG3w, PPGw, AR1w]
+seed: 42
+max_nan_fraction: 0.10
+flat_std_threshold: 0.0001
+parquet_rows_per_shard: 500
+compression: zstd
