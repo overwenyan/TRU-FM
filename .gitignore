@@ -12,3 +12,6 @@ data/
 experiments/
 logs/
 slurm/*.log
+
+# Local research notebooks, executed exports, and reference PDFs.
+/notebooks/
