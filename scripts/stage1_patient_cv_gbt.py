@@ -83,6 +83,7 @@ def main():
     parser.add_argument("cohort", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--embeddings", type=Path)
+    parser.add_argument("--protocol", choices=("occurrence", "timing"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     import os
@@ -103,6 +104,8 @@ def main():
             aligned = pd.DataFrame(embed["embeddings"], index=embed["case_hashes"]).loc[manifest.case_hash]
         feature_sets = {"late_fusion": np.column_stack((wave, trend, aligned.to_numpy()))}
     for protocol, filename in (("occurrence", "labels.csv"), ("timing", "labels_with_timing.csv")):
+        if args.protocol and args.protocol != protocol:
+            continue
         labels = pd.read_csv(args.cohort / filename).merge(
             manifest[["case_hash", "fold"]], on="case_hash", validate="one_to_one")
         columns = [c for c in labels if c.startswith("label_")]
